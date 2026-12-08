@@ -1,6 +1,7 @@
 import os
 import json
 import time
+import random
 import hashlib
 import feedparser
 import requests
@@ -8,7 +9,7 @@ import requests
 TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN", "").strip()
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 CHANNEL_ID = os.environ.get("CHANNEL_ID", "@miche_news").strip()
-MAX_NEWS_PER_RUN = 5
+MAX_NEWS_PER_RUN = 8
 
 SEEN_FILE = "seen_articles.json"
 FEEDS_FILE = "feeds.json"
@@ -21,26 +22,39 @@ def load_seen():
 
 def save_seen(seen_list):
     with open(SEEN_FILE, "w", encoding="utf-8") as f:
-        json.dump(seen_list[-1500:], f, indent=2, ensure_ascii=False)
+        json.dump(seen_list[-2000:], f, indent=2, ensure_ascii=False)
 
 def article_hash(title, link):
     raw = f"{title.strip()}|{link.strip()}".encode("utf-8")
     return hashlib.sha256(raw).hexdigest()[:16]
 
+def publisher_key(source_name):
+    return source_name.split(" - ")[0].strip().lower()
+
 def fetch_new_articles(seen_set):
     with open(FEEDS_FILE, "r", encoding="utf-8") as f:
         feeds = json.load(f)
 
-    headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"}
-    candidates = []
+    headers = {
+        "User-Agent": "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0",
+        "Accept": "application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8"
+    }
+    by_publisher = {}
 
     for feed in feeds:
         source_name = feed["name"]
         url = feed["url"]
+        pub = publisher_key(source_name)
         try:
             resp = requests.get(url, headers=headers, timeout=10)
+            if resp.status_code != 200:
+                print(f"[WARN] HTTP {resp.status_code} su {source_name}")
+                continue
             parsed = feedparser.parse(resp.content)
-            for entry in parsed.entries[:2]:
+            if not parsed.entries:
+                print(f"[WARN] Nessun articolo trovato su {source_name}")
+                continue
+            for entry in parsed.entries[:3]:
                 title = entry.get("title", "").strip()
                 link = entry.get("link", "").strip()
                 summary = entry.get("summary", entry.get("description", "")).strip()
@@ -48,7 +62,7 @@ def fetch_new_articles(seen_set):
                     continue
                 aid = article_hash(title, link)
                 if aid not in seen_set:
-                    candidates.append({
+                    by_publisher.setdefault(pub, []).append({
                         "id": aid,
                         "source": source_name,
                         "title": title,
@@ -58,11 +72,18 @@ def fetch_new_articles(seen_set):
         except Exception as e:
             print(f"[WARN] Errore lettura feed {source_name}: {e}")
 
-    return candidates
+    publishers = list(by_publisher.keys())
+    random.shuffle(publishers)
+
+    balanced = []
+    for pub in publishers:
+        balanced.append(random.choice(by_publisher[pub]))
+
+    return balanced
 
 def summarize_with_gemini(article):
     if not GEMINI_API_KEY:
-        return f"📰 <b>{article['source']}</b>\n<b>{article['title']}</b>\n\n🔗 <a href=\"{article['link']}\">Leggi l'articolo originale</a>"
+        return f"📰 <b>{article['source']}</b>\n<b>{article['title']}</b>\n\n🔗 <a href=\"{article['link']}\">Leggi su {article['source']}</a>"
 
     endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
     prompt = (
@@ -113,31 +134,25 @@ def main():
     seen = load_seen()
     seen_set = set(seen)
     new_articles = fetch_new_articles(seen_set)
-    print(f"[INFO] Trovati {len(new_articles)} nuovi articoli dalle 30 testate.")
+    print(f"[INFO] Trovate {len(new_articles)} testate con notizie nuove.")
 
     if not new_articles:
         print("[INFO] Nessuna nuova notizia da pubblicare.")
         return
 
-    # Se è il primissimo avvio (seen vuoto), segna come già visti quelli vecchi e pubblica solo gli ultimi 5 freschi
-    if len(seen) == 0 and len(new_articles) > MAX_NEWS_PER_RUN:
-        for old_art in new_articles[MAX_NEWS_PER_RUN:]:
-            seen.append(old_art["id"])
-        to_publish = new_articles[:MAX_NEWS_PER_RUN]
-    else:
-        to_publish = new_articles[:MAX_NEWS_PER_RUN]
-
+    to_publish = new_articles[:MAX_NEWS_PER_RUN]
     published_count = 0
+
     for art in to_publish:
         msg = summarize_with_gemini(art)
         if send_telegram_message(msg):
             seen.append(art["id"])
             published_count += 1
-            print(f"[OK] Pubblicato: {art['source']} - {art['title'][:50]}...")
-            time.sleep(3)
+            print(f"[OK] Pubblicato da {art['source']}: {art['title'][:50]}...")
+            time.sleep(2)
 
     save_seen(seen)
-    print(f"[FINE] Pubblicati {published_count} articoli su {CHANNEL_ID}.")
+    print(f"[DONE] Pubblicati {published_count} articoli da testate diverse.")
 
 if __name__ == "__main__":
     main()
