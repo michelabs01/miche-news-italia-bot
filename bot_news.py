@@ -29,7 +29,7 @@ def article_hash(title, link):
     return hashlib.sha256(raw).hexdigest()[:16]
 
 def publisher_key(source_name):
-    return source_name.split(" - ")[0].strip().lower()
+    return source_name.strip().lower() if source_name.startswith("Lazio - ") else source_name.split(" - ")[0].strip().lower()
 
 def fetch_new_articles(seen_set):
     with open(FEEDS_FILE, "r", encoding="utf-8") as f:
