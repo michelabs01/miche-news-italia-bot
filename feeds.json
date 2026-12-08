@@ -1,0 +1,122 @@
+[
+  {
+    "name": "ANSA - Ultima Ora",
+    "url": "https://www.ansa.it/sito/notizie/topnews/topnews_rss.xml"
+  },
+  {
+    "name": "ANSA - Cronaca",
+    "url": "https://www.ansa.it/sito/notizie/cronaca/cronaca_rss.xml"
+  },
+  {
+    "name": "ANSA - Politica",
+    "url": "https://www.ansa.it/sito/notizie/politica/politica_rss.xml"
+  },
+  {
+    "name": "ANSA - Mondo",
+    "url": "https://www.ansa.it/sito/notizie/mondo/mondo_rss.xml"
+  },
+  {
+    "name": "ANSA - Economia",
+    "url": "https://www.ansa.it/sito/notizie/economia/economia_rss.xml"
+  },
+  {
+    "name": "ANSA - Tecnologia",
+    "url": "https://www.ansa.it/sito/notizie/tecnologia/tecnologia_rss.xml"
+  },
+  {
+    "name": "La Repubblica",
+    "url": "https://www.repubblica.it/rss/homepage/rss2.0.xml"
+  },
+  {
+    "name": "Corriere della Sera",
+    "url": "https://www.corriere.it/rss/homepage.xml"
+  },
+  {
+    "name": "Il Sole 24 Ore",
+    "url": "https://ilsole24ore.com/rss/italia.xml"
+  },
+  {
+    "name": "La Stampa",
+    "url": "https://www.lastampa.it/rss/homepage.xml"
+  },
+  {
+    "name": "Il Messaggero",
+    "url": "https://www.ilmessaggero.it/rss/home.xml"
+  },
+  {
+    "name": "Il Fatto Quotidiano",
+    "url": "https://www.ilfattoquotidiano.it/feed/"
+  },
+  {
+    "name": "Il Giornale",
+    "url": "https://www.ilgiornale.it/feed.xml"
+  },
+  {
+    "name": "Libero Quotidiano",
+    "url": "https://www.liberoquotidiano.it/rss.xml"
+  },
+  {
+    "name": "Avvenire",
+    "url": "https://www.avvenire.it/rss"
+  },
+  {
+    "name": "Il Manifesto",
+    "url": "https://ilmanifesto.it/feed/"
+  },
+  {
+    "name": "Il Post",
+    "url": "https://www.ilpost.it/feed/"
+  },
+  {
+    "name": "Open Online",
+    "url": "https://www.open.online/feed/"
+  },
+  {
+    "name": "Fanpage.it",
+    "url": "https://www.fanpage.it/feed/"
+  },
+  {
+    "name": "Adnkronos",
+    "url": "https://adnkronos.com/RSS_PrimaPagina.xml"
+  },
+  {
+    "name": "AGI - Agenzia Italia",
+    "url": "https://www.agi.it/rss/"
+  },
+  {
+    "name": "Sky TG24",
+    "url": "https://tg24.sky.it/rss/tg24_cronaca.xml"
+  },
+  {
+    "name": "Rai News",
+    "url": "https://www.rainews.it/rss/tutti"
+  },
+  {
+    "name": "TGCOM24",
+    "url": "https://www.tgcom24.mediaset.it/rss/homepage.xml"
+  },
+  {
+    "name": "Wired Italia",
+    "url": "https://www.wired.it/feed/rss"
+  },
+  {
+    "name": "HDblog",
+    "url": "https://www.hdblog.it/feed/"
+  },
+  {
+    "name": "Punto Informatico",
+    "url": "https://www.punto-informatico.it/feed/"
+  },
+  {
+    "name": "Red Hot Cyber",
+    "url": "https://redhotcyber.com/feed/"
+  },
+  {
+    "name": "CSIRT Italia (ACN)",
+    "url": "https://www.csirt.gov.it/data/rss/all.xml"
+  },
+  {
+    "name": "La Gazzetta dello Sport",
+    "url": "https://www.gazzetta.it/rss/home.xml"
+  }
+]
