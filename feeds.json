@@ -1,14 +1,106 @@
 [
   {
-    "name": "La Stampa",
-    "url": "https://rss.draghetti.it/lastampa.xml"
+    "name": "ANSA - Ultima Ora",
+    "url": "https://ansa.it"
   },
   {
-    "name": "Avvenire",
-    "url": "https://rss.draghetti.it/avvenire.xml"
+    "name": "ANSA - Cronaca",
+    "url": "https://ansa.it"
   },
   {
-    "name": "Il Post",
-    "url": "https://rss.draghetti.it/ilpost.xml"
+    "name": "ANSA - Politica",
+    "url": "https://ansa.it"
+  },
+  {
+    "name": "ANSA - Mondo",
+    "url": "https://ansa.it"
+  },
+  {
+    "name": "ANSA - Economia",
+    "url": "https://ansa.it"
+  },
+  {
+    "name": "ANSA - Tecnologia",
+    "url": "https://ansa.it"
+  },
+  {
+    "name": "La Repubblica",
+    "url": "https://repubblica.it"
+  },
+  {
+    "name": "Corriere della Sera",
+    "url": "https://corriere.it"
+  },
+  {
+    "name": "Il Sole 24 Ore",
+    "url": "https://ilsole24ore.com"
+  },
+  {
+    "name": "Il Messaggero",
+    "url": "https://ilmessaggero.it"
+  },
+  {
+    "name": "Il Fatto Quotidiano",
+    "url": "https://ilfattoquotidiano.it"
+  },
+  {
+    "name": "Il Manifesto",
+    "url": "https://ilmanifesto.it"
+  },
+  {
+    "name": "Il Foglio",
+    "url": "https://ilfoglio.it"
+  },
+  {
+    "name": "Internazionale",
+    "url": "https://internazionale.it"
+  },
+  {
+    "name": "HuffPost Italia",
+    "url": "https://huffingtonpost.it"
+  },
+  {
+    "name": "Open Online",
+    "url": "https://open.online"
+  },
+  {
+    "name": "Adnkronos",
+    "url": "https://adnkronos.com"
+  },
+  {
+    "name": "Sky TG24",
+    "url": "https://sky.it"
+  },
+  {
+    "name": "Rai News",
+    "url": "https://rainews.it"
+  },
+  {
+    "name": "TGCOM24",
+    "url": "https://mediaset.it"
+  },
+  {
+    "name": "Wired Italia",
+    "url": "https://wired.it"
+  },
+  {
+    "name": "HDblog",
+    "url": "https://hdblog.it"
+  },
+  {
+    "name": "Punto Informatico",
+    "url": "https://punto-informatico.it"
+  },
+  {
+    "name": "Cybersecurity360",
+    "url": "https://cybersecurity360.it"
+  },
+  {
+    "name": "Tom's Hardware Italia",
+    "url": "https://tomshw.it"
+  },
+  {
+    "name": "La Gazzetta dello Sport",
+    "url": "https://gazzetta.it"
   }
 ]
