@@ -120,19 +120,27 @@
     "url": "https://www.ilfaroonline.it/feed/"
   },
   {
-    "name": "Valle d'Aosta - AostaSera",
-    "url": "https://www.aostasera.it/feed/"
+    "name": "Lazio - Tiburno Tv",
+    "url": "https://tiburno.tv/feed/"
   },
   {
-    "name": "Trentino-Alto Adige - Il Dolomiti",
-    "url": "https://www.ildolomiti.it/rss.xml"
+    "name": "Lazio - Dentro Magazine",
+    "url": "https://dentromagazine.com/feed/"
   },
   {
-    "name": "Basilicata - Basilicata24",
-    "url": "https://www.basilicata24.it/feed/"
+    "name": "Lazio - La Tiburtina News",
+    "url": "https://www.latiburtinanews.it/feed/"
   },
   {
-    "name": "Sardegna - Casteddu Online",
-    "url": "https://www.castedduonline.it/feed/"
+    "name": "Lazio - Gazzetta di Roma",
+    "url": "https://www.gazzettadiroma.it/feed/"
+  },
+  {
+    "name": "Lazio - Il Caffe di Roma",
+    "url": "https://ilcaffediroma.it/feed/"
+  },
+  {
+    "name": "Lazio - Roma Daily News",
+    "url": "https://www.romadailynews.it/feed/"
   }
 ]
