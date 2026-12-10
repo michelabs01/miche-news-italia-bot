@@ -31,7 +31,7 @@ def parse_feed_with_fallback(url, is_lazio):
         domain = urllib.parse.urlparse(url).netloc.replace("www.", "")
         if domain:
             q = urllib.parse.quote(f"site:{domain} when:1d")
-            gn_url = f"https://google.com{q}&hl=it&gl=IT&ceid=IT:it"
+            gn_url = f"https://news.https://google.com{q}&hl=it&gl=IT&ceid=IT:it"
             try:
                 r2 = requests.get(gn_url, headers=h, timeout=10)
                 if r2.status_code == 200:
@@ -70,7 +70,7 @@ def summarize_with_gemini(art):
     fb = f"📰 <b>{art['source']}</b>\n<b>{art['title']}</b>\n\n🔗 <a href=\"{art['link']}\">Leggi su {art['source']}</a>"
     if not GEMINI_API_KEY:
         return fb
-    ep = f"https://googleapis.com{GEMINI_API_KEY}"
+    ep = f"https://generativelanguage.https://googleapis.com{GEMINI_API_KEY}"
     prompt = f"Sei il redattore capo di una rassegna stampa italiana neutra. Scrivi un breve post Telegram (max 3-4 righe) solo HTML semplice (<b>, <i>, <a href=\"...\">), emoji pertinente, riassunto oggettivo in 2 righe e link finale.\nTESTATA: {art['source']}\nTITOLO: {art['title']}\nESTRATTO: {art['summary']}\nURL: {art['link']}"
     try:
         r = requests.post(ep, json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=15)
@@ -80,7 +80,7 @@ def summarize_with_gemini(art):
         return fb
 
 def send_telegram_message(html_text):
-    url = f"https://telegram.org{TELEGRAM_TOKEN}/sendMessage"
+    url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
     try:
         r = requests.post(url, json={"chat_id": CHANNEL_ID, "text": html_text, "parse_mode": "HTML"}, timeout=10)
         return r.status_code == 200
