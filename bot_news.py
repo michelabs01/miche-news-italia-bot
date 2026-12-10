@@ -71,7 +71,7 @@ def summarize_with_gemini(art):
 def send_telegram_message(html_text):
     url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
     try:
-        r = requests.post(url, json={"chat_id": CHANNEL_ID, "text": html_text, "parse_mode": "HTML"}, timeout=10)
+        r = requests.post(url, json={"chat_id": CHANNEL_ID, "text": html_text, "parse_mode": "HTML", "disable_web_page_preview": True}, timeout=10)
         return r.status_code == 200
     except Exception:
         return False
