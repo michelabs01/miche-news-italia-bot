@@ -27,26 +27,6 @@ def parse_feed_with_fallback(url, is_lazio):
                 return entries
     except Exception:
         pass
-    if not is_lazio:
-        try:
-            px = "https://api." + "allorigins." + "win/raw?url=" + urllib.parse.quote(url, safe="")
-            r3 = requests.get(px, headers=h, timeout=12)
-            if r3.status_code == 200:
-                entries = feedparser.parse(r3.content).entries
-                if entries:
-                    return entries
-        except Exception:
-            pass
-        domain = urllib.parse.urlparse(url).netloc.replace("www.", "")
-        if domain:
-            q = urllib.parse.quote(f"site:{domain} when:1d")
-            gn_url = f"https://news.https://news.google.com/rss/search?q={q}&hl=it&gl=IT&ceid=IT:it"
-            try:
-                r2 = requests.get(gn_url, headers=h, timeout=10)
-                if r2.status_code == 200:
-                    return feedparser.parse(r2.content).entries
-            except Exception:
-                pass
     return []
 
 def fetch_new_articles(seen_set):
