@@ -2,7 +2,7 @@ name: Miche News Italia Bot (30 Fonti + Gemini)
 
 on:
   schedule:
-    - cron: '*/30 * * * *'
+    - cron: '0 */2 * * *'
   workflow_dispatch:
 
 permissions:
