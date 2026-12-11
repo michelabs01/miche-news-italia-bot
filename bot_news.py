@@ -22,7 +22,11 @@ def parse_feed_with_fallback(url, is_lazio):
     try:
         r = requests.get(url, headers=h, timeout=10)
         if r.status_code == 200:
-            r.encoding = r.apparent_encoding or "utf-8"; entries = feedparser.parse(r.text).entries
+            try:
+                raw_txt = r.content.decode("utf-8")
+            except UnicodeDecodeError:
+                raw_txt = r.content.decode("windows-1252", errors="replace")
+            entries = feedparser.parse(raw_txt).entries
             if entries:
                 return entries
     except Exception as ex:
@@ -60,7 +64,7 @@ def summarize_with_gemini(art):
     fb = f"📰 <b>{art['source']}</b>\n<b>{art['title']}</b>\n\n🔗 <a href=\"{art['link']}\">Leggi su {art['source']}</a>"
     if not GEMINI_API_KEY:
         return fb
-    ep = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
+    ep = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={GEMINI_API_KEY}"
     prompt = f"Sei il redattore capo di una rassegna stampa italiana neutra. Scrivi un breve post Telegram (max 3-4 righe) solo HTML semplice (<b>, <i>, <a href=\"...\">), emoji pertinente, riassunto oggettivo in 2 righe e link finale.\nTESTATA: {art['source']}\nTITOLO: {art['title']}\nESTRATTO: {art['summary']}\nURL: {art['link']}"
     try:
         r = requests.post(ep, json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=15)
