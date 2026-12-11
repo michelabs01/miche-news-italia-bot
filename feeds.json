@@ -32,10 +32,6 @@
     "url": "https://news.google.com/rss/search?q=%22Il%20Foglio%22&hl=it&gl=IT&ceid=IT:it"
   },
   {
-    "name": "Internazionale",
-    "url": "https://news.google.com/rss/search?q=%22Internazionale%22&hl=it&gl=IT&ceid=IT:it"
-  },
-  {
     "name": "HuffPost Italia",
     "url": "https://news.google.com/rss/search?q=%22HuffPost%20Italia%22&hl=it&gl=IT&ceid=IT:it"
   },
@@ -80,24 +76,12 @@
     "url": "https://news.google.com/rss/search?q=%22Tom%27s%20Hardware%20Italia%22&hl=it&gl=IT&ceid=IT:it"
   },
   {
-    "name": "La Gazzetta dello Sport",
-    "url": "https://news.google.com/rss/search?q=%22La%20Gazzetta%20dello%20Sport%22&hl=it&gl=IT&ceid=IT:it"
-  },
-  {
     "name": "Lazio - Il Messaggero Roma",
     "url": "https://www.ilmessaggero.it/rss/roma.xml"
   },
   {
-    "name": "Lazio - RietiLife",
-    "url": "https://www.rietilife.com/feed/"
-  },
-  {
     "name": "Lazio - Castelli Notizie",
     "url": "https://www.castellinotizie.it/feed/"
-  },
-  {
-    "name": "Lazio - Il Faro Online",
-    "url": "https://www.ilfaroonline.it/feed/"
   },
   {
     "name": "Lazio - Tiburno Tv",
@@ -116,11 +100,15 @@
     "url": "https://www.gazzettadiroma.it/feed/"
   },
   {
-    "name": "Lazio - Il Caffe di Roma",
-    "url": "https://ilcaffediroma.it/feed/"
-  },
-  {
     "name": "Lazio - Roma Daily News",
     "url": "https://www.romadailynews.it/feed/"
+  },
+  {
+    "name": "Corriere dello Sport - Lazio & Roma",
+    "url": "https://news.google.com/rss/search?q=%22Corriere%20dello%20Sport%22%20(Lazio%20OR%20Roma)&hl=it&gl=IT&ceid=IT:it"
+  },
+  {
+    "name": "La Gazzetta dello Sport - Lazio & Roma",
+    "url": "https://news.google.com/rss/search?q=%22La%20Gazzetta%20dello%20Sport%22%20(Lazio%20OR%20Roma)&hl=it&gl=IT&ceid=IT:it"
   }
 ]

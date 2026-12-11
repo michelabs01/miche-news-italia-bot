@@ -22,10 +22,11 @@ def parse_feed_with_fallback(url, is_lazio):
     try:
         r = requests.get(url, headers=h, timeout=10)
         if r.status_code == 200:
-            entries = feedparser.parse(r.content).entries
+            r.encoding = r.apparent_encoding or "utf-8"; entries = feedparser.parse(r.text).entries
             if entries:
                 return entries
-    except Exception:
+    except Exception as ex:
+        print(f"[ERR GEMINI] {ex}")
         pass
     return []
 
@@ -50,22 +51,23 @@ def fetch_new_articles(seen_set):
     np, lp = list(nat_pub.keys()), list(laz_pub.keys())
     random.shuffle(np)
     random.shuffle(lp)
-    sel = [random.choice(nat_pub[p]) for p in np[:5]] + [random.choice(laz_pub[p]) for p in lp[:3]]
+    sel = [random.choice(nat_pub[p]) for p in np[:6]] + [random.choice(laz_pub[p]) for p in lp[:4]]
     random.shuffle(sel)
-    print(f"[INFO] Selezionati: {min(5, len(np))} nazionali + {min(3, len(lp))} Lazio")
+    print(f"[INFO] Selezionati: {min(6, len(np))} nazionali + {min(4, len(lp))} Lazio")
     return sel
 
 def summarize_with_gemini(art):
     fb = f"📰 <b>{art['source']}</b>\n<b>{art['title']}</b>\n\n🔗 <a href=\"{art['link']}\">Leggi su {art['source']}</a>"
     if not GEMINI_API_KEY:
         return fb
-    ep = f"https://generativelanguage.https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
+    ep = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
     prompt = f"Sei il redattore capo di una rassegna stampa italiana neutra. Scrivi un breve post Telegram (max 3-4 righe) solo HTML semplice (<b>, <i>, <a href=\"...\">), emoji pertinente, riassunto oggettivo in 2 righe e link finale.\nTESTATA: {art['source']}\nTITOLO: {art['title']}\nESTRATTO: {art['summary']}\nURL: {art['link']}"
     try:
         r = requests.post(ep, json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=15)
         r.raise_for_status()
         return r.json()["candidates"][0]["content"]["parts"][0]["text"].strip().replace("```html", "").replace("```", "").strip()
-    except Exception:
+    except Exception as ex:
+        print(f"[ERR GEMINI] {ex}")
         return fb
 
 def send_telegram_message(html_text):
@@ -73,7 +75,8 @@ def send_telegram_message(html_text):
     try:
         r = requests.post(url, json={"chat_id": CHANNEL_ID, "text": html_text, "parse_mode": "HTML", "disable_web_page_preview": True}, timeout=10)
         return r.status_code == 200
-    except Exception:
+    except Exception as ex:
+        print(f"[ERR GEMINI] {ex}")
         return False
 
 def main():
