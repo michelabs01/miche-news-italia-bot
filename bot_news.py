@@ -11,7 +11,8 @@ def save_seen(lst):
     json.dump(lst[-2000:], open(SEEN_FILE, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
 
 def article_hash(title, link):
-    return hashlib.sha256(f"{title.strip()}|{link.strip()}".encode("utf-8")).hexdigest()[:16]
+    norm = "".join(c for c in title.lower() if c.isalnum())
+    return hashlib.sha256(norm.encode("utf-8")).hexdigest()[:16]
 
 def publisher_key(name):
     return name.strip().lower() if name.startswith("Lazio - ") else name.split(" - ")[0].strip().lower()
@@ -57,6 +58,7 @@ def fetch_new_articles(seen_set):
             if t and lk:
                 aid = article_hash(t, lk)
                 if aid not in seen_set:
+                    seen_set.add(aid)
                     target.setdefault(pub, []).append({"id": aid, "source": name, "title": t, "link": lk})
     np, lp = list(nat_pub.keys()), list(laz_pub.keys())
     random.shuffle(np)
