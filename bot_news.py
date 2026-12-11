@@ -51,7 +51,7 @@ def fetch_new_articles(seen_set):
         target = laz_pub if is_laz else nat_pub
         entries = parse_feed(url)
         print(f"[FEED] {name}: {len(entries)} articoli letti")
-        for e in entries[:4]:
+        for e in entries[:15]:
             raw_t = e.get("title", "").split(" - ")[0] if "news.google" in e.get("link", "") else e.get("title", "")
             t = clean_text(raw_t)
             lk = e.get("link", "").strip()
