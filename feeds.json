@@ -110,5 +110,13 @@
   {
     "name": "La Gazzetta dello Sport - Lazio & Roma",
     "url": "https://news.google.com/rss/search?q=%22La%20Gazzetta%20dello%20Sport%22%20(Lazio%20OR%20Roma)&hl=it&gl=IT&ceid=IT:it"
+  },
+  {
+    "name": "Lazio - La Lazio Siamo Noi",
+    "url": "https://www.lalaziosiamonoi.it/rss"
+  },
+  {
+    "name": "Lazio - Voce Giallorossa",
+    "url": "https://www.vocegiallorossa.it/rss"
   }
 ]
