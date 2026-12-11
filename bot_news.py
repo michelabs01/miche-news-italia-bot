@@ -1,7 +1,6 @@
-import os, json, time, random, hashlib, urllib.parse, feedparser, requests
+import os, json, time, random, hashlib, html, feedparser, requests
 
 TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN", "").strip()
-GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 CHANNEL_ID = os.environ.get("CHANNEL_ID", "@miche_news").strip()
 SEEN_FILE, FEEDS_FILE = "seen_articles.json", "feeds.json"
 
@@ -17,7 +16,17 @@ def article_hash(title, link):
 def publisher_key(name):
     return name.strip().lower() if name.startswith("Lazio - ") else name.split(" - ")[0].strip().lower()
 
-def parse_feed_with_fallback(url, is_lazio):
+def clean_text(txt):
+    txt = html.unescape(txt or "").strip()
+    try:
+        fixed = txt.encode("latin-1").decode("utf-8")
+        if any(c in txt for c in ("Ã", "â€", "Â")):
+            txt = fixed
+    except Exception:
+        pass
+    return " ".join(txt.split())
+
+def parse_feed(url):
     h = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"}
     try:
         r = requests.get(url, headers=h, timeout=10)
@@ -26,11 +35,8 @@ def parse_feed_with_fallback(url, is_lazio):
                 raw_txt = r.content.decode("utf-8")
             except UnicodeDecodeError:
                 raw_txt = r.content.decode("windows-1252", errors="replace")
-            entries = feedparser.parse(raw_txt).entries
-            if entries:
-                return entries
-    except Exception as ex:
-        print(f"[ERR GEMINI] {ex}")
+            return feedparser.parse(raw_txt).entries
+    except Exception:
         pass
     return []
 
@@ -42,16 +48,16 @@ def fetch_new_articles(seen_set):
         is_laz = name.startswith("Lazio - ")
         pub = publisher_key(name)
         target = laz_pub if is_laz else nat_pub
-        entries = parse_feed_with_fallback(url, is_laz)
+        entries = parse_feed(url)
         print(f"[FEED] {name}: {len(entries)} articoli letti")
         for e in entries[:4]:
-            t = e.get("title", "").split(" - ")[0].strip() if "news.google" in e.get("link", "") else e.get("title", "").strip()
+            raw_t = e.get("title", "").split(" - ")[0] if "news.google" in e.get("link", "") else e.get("title", "")
+            t = clean_text(raw_t)
             lk = e.get("link", "").strip()
-            sm = e.get("summary", e.get("description", "")).strip()
             if t and lk:
                 aid = article_hash(t, lk)
                 if aid not in seen_set:
-                    target.setdefault(pub, []).append({"id": aid, "source": name, "title": t, "summary": sm[:400], "link": lk})
+                    target.setdefault(pub, []).append({"id": aid, "source": name, "title": t, "link": lk})
     np, lp = list(nat_pub.keys()), list(laz_pub.keys())
     random.shuffle(np)
     random.shuffle(lp)
@@ -60,27 +66,18 @@ def fetch_new_articles(seen_set):
     print(f"[INFO] Selezionati: {min(6, len(np))} nazionali + {min(4, len(lp))} Lazio")
     return sel
 
-def summarize_with_gemini(art):
-    fb = f"📰 <b>{art['source']}</b>\n<b>{art['title']}</b>\n\n🔗 <a href=\"{art['link']}\">Leggi su {art['source']}</a>"
-    if not GEMINI_API_KEY:
-        return fb
-    ep = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={GEMINI_API_KEY}"
-    prompt = f"Sei il redattore capo di una rassegna stampa italiana neutra. Scrivi un breve post Telegram (max 3-4 righe) solo HTML semplice (<b>, <i>, <a href=\"...\">), emoji pertinente, riassunto oggettivo in 2 righe e link finale.\nTESTATA: {art['source']}\nTITOLO: {art['title']}\nESTRATTO: {art['summary']}\nURL: {art['link']}"
-    try:
-        r = requests.post(ep, json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=15)
-        r.raise_for_status()
-        return r.json()["candidates"][0]["content"]["parts"][0]["text"].strip().replace("```html", "").replace("```", "").strip()
-    except Exception as ex:
-        print(f"[ERR GEMINI] {ex}")
-        return fb
+def format_post(art):
+    src = html.escape(art["source"])
+    title = html.escape(art["title"])
+    return f"📰 <b>{src}</b>\n<b>{title}</b>\n\n🔗 <a href=\"{art['link']}\">Leggi su {src}</a>"
 
 def send_telegram_message(html_text):
-    url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
+    base_tg = "https:" + "//" + "api.telegram.org/bot"
+    url = f"{base_tg}{TELEGRAM_TOKEN}/sendMessage"
     try:
         r = requests.post(url, json={"chat_id": CHANNEL_ID, "text": html_text, "parse_mode": "HTML", "disable_web_page_preview": True}, timeout=10)
         return r.status_code == 200
-    except Exception as ex:
-        print(f"[ERR GEMINI] {ex}")
+    except Exception:
         return False
 
 def main():
@@ -88,7 +85,7 @@ def main():
         return
     seen = load_seen()
     for art in fetch_new_articles(set(seen)):
-        if send_telegram_message(summarize_with_gemini(art)):
+        if send_telegram_message(format_post(art)):
             seen.append(art["id"])
             print(f"[OK] Pubblicato {art['source']}: {art['title'][:45]}...")
             time.sleep(1.5)
