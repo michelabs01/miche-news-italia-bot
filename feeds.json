@@ -1,27 +1,27 @@
 [
   {
     "name": "ANSA - Ultima Ora",
-    "url": "https://news.google.com/rss/search?q=%22ANSA%22&hl=it&gl=IT&ceid=IT:it"
+    "url": "https://www.ansa.it/sito/notizie/topnews/topnews_rss.xml"
   },
   {
     "name": "La Repubblica",
-    "url": "https://news.google.com/rss/search?q=%22La%20Repubblica%22&hl=it&gl=IT&ceid=IT:it"
+    "url": "https://www.repubblica.it/rss/homepage/rss2.0.xml"
   },
   {
     "name": "Corriere della Sera",
-    "url": "https://news.google.com/rss/search?q=%22Corriere%20della%20Sera%22&hl=it&gl=IT&ceid=IT:it"
+    "url": "https://xml2.corriereobjects.it/rss/homepage.xml"
   },
   {
     "name": "Il Sole 24 Ore",
-    "url": "https://news.google.com/rss/search?q=%22Il%20Sole%2024%20Ore%22&hl=it&gl=IT&ceid=IT:it"
+    "url": "https://www.ilsole24ore.com/rss/italia.xml"
   },
   {
     "name": "Il Messaggero",
-    "url": "https://news.google.com/rss/search?q=%22Il%20Messaggero%22&hl=it&gl=IT&ceid=IT:it"
+    "url": "https://www.ilmessaggero.it/rss/home.xml"
   },
   {
     "name": "Il Fatto Quotidiano",
-    "url": "https://news.google.com/rss/search?q=%22Il%20Fatto%20Quotidiano%22&hl=it&gl=IT&ceid=IT:it"
+    "url": "https://www.ilfattoquotidiano.it/feed/"
   },
   {
     "name": "Il Manifesto",
@@ -49,31 +49,31 @@
   },
   {
     "name": "Rai News",
-    "url": "https://news.google.com/rss/search?q=%22Rai%20News%22&hl=it&gl=IT&ceid=IT:it"
+    "url": "https://www.rainews.it/rss/tutti"
   },
   {
     "name": "TGCOM24",
-    "url": "https://news.google.com/rss/search?q=%22TGCOM24%22&hl=it&gl=IT&ceid=IT:it"
-  },
-  {
-    "name": "Wired Italia",
-    "url": "https://news.google.com/rss/search?q=%22Wired%20Italia%22&hl=it&gl=IT&ceid=IT:it"
-  },
-  {
-    "name": "HDblog",
-    "url": "https://news.google.com/rss/search?q=%22HDblog%22&hl=it&gl=IT&ceid=IT:it"
+    "url": "https://www.tgcom24.mediaset.it/rss/homepage.xml"
   },
   {
     "name": "Punto Informatico",
-    "url": "https://news.google.com/rss/search?q=%22Punto%20Informatico%22&hl=it&gl=IT&ceid=IT:it"
+    "url": "https://www.punto-informatico.it/feed/"
   },
   {
     "name": "Cybersecurity360",
-    "url": "https://news.google.com/rss/search?q=%22Cybersecurity360%22&hl=it&gl=IT&ceid=IT:it"
+    "url": "https://www.cybersecurity360.it/feed/"
   },
   {
     "name": "Tom's Hardware Italia",
-    "url": "https://news.google.com/rss/search?q=%22Tom%27s%20Hardware%20Italia%22&hl=it&gl=IT&ceid=IT:it"
+    "url": "https://www.tomshw.it/feed/"
+  },
+  {
+    "name": "Corriere dello Sport - Lazio & Roma",
+    "url": "https://news.google.com/rss/search?q=%22Corriere%20dello%20Sport%22%20(Lazio%20OR%20Roma)&hl=it&gl=IT&ceid=IT:it"
+  },
+  {
+    "name": "La Gazzetta dello Sport - Lazio & Roma",
+    "url": "https://news.google.com/rss/search?q=%22La%20Gazzetta%20dello%20Sport%22%20(Lazio%20OR%20Roma)&hl=it&gl=IT&ceid=IT:it"
   },
   {
     "name": "Lazio - Il Messaggero Roma",
@@ -102,14 +102,6 @@
   {
     "name": "Lazio - Roma Daily News",
     "url": "https://www.romadailynews.it/feed/"
-  },
-  {
-    "name": "Corriere dello Sport - Lazio & Roma",
-    "url": "https://news.google.com/rss/search?q=%22Corriere%20dello%20Sport%22%20(Lazio%20OR%20Roma)&hl=it&gl=IT&ceid=IT:it"
-  },
-  {
-    "name": "La Gazzetta dello Sport - Lazio & Roma",
-    "url": "https://news.google.com/rss/search?q=%22La%20Gazzetta%20dello%20Sport%22%20(Lazio%20OR%20Roma)&hl=it&gl=IT&ceid=IT:it"
   },
   {
     "name": "Lazio - La Lazio Siamo Noi",
