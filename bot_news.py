@@ -34,7 +34,29 @@ def clean_text(txt):
     txt = re.sub(r"\b([ldcnsmLDCNSM]|un|all|dell|nell|sull)\?([aeiouàèéìòùAEIOUÀÈÉÌÒÙ])", r"\1’\2", txt)
     return " ".join(txt.split())
 
+def parse_telegram_channel(chan):
+    p = "https:" + "//"
+    url = f"{p}t.me/s/{chan}"
+    h = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"}
+    out = []
+    try:
+        r = requests.get(url, headers=h, timeout=12)
+        if r.status_code == 200:
+            blocks = re.findall(r"data-post=\"([^\"]+)\".*?js-message_text[^>]*>(.*?)</div>", r.text, re.S)
+            for post_id, raw_html in blocks[-15:]:
+                txt = re.sub(r"<br\s*/?>", "\n", raw_html)
+                txt = re.sub(r"<[^>]+>", " ", txt)
+                lines = [clean_text(ln) for ln in txt.splitlines() if len(clean_text(ln)) > 15]
+                if lines:
+                    title = lines[0][:160] + ("..." if len(lines[0]) > 160 else "")
+                    out.append({"title": title, "link": f"{p}t.me/{post_id}"})
+    except Exception as ex:
+        print(f"  [ERR] TG {chan}: {type(ex).__name__}")
+    return out
+
 def parse_feed(url):
+    if url.startswith("telegram://"):
+        return parse_telegram_channel(url.replace("telegram://", "", 1).strip("/"))
     h = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"}
     try:
         r = requests.get(url, headers=h, timeout=12)

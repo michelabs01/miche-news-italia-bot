@@ -72,6 +72,14 @@
     "url": "https://news.google.com/rss/search?q=%22Il%20Post%22&hl=it&gl=IT&ceid=IT:it"
   },
   {
+    "name": "CSIRT Italia (Telegram)",
+    "url": "telegram://CSIRT_italia"
+  },
+  {
+    "name": "The Hacker News (Telegram)",
+    "url": "telegram://thehackernews"
+  },
+  {
     "name": "DDay.it",
     "url": "https://www.dday.it/rss"
   },

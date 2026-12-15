@@ -2,7 +2,7 @@
 
 Rassegna stampa Telegram su GitHub Actions ogni **2 ore**: **6 notizie nazionali** + **4 locali del Lazio** con rotazione equa.
 
-## Testate Nazionali (21)
+## Testate Nazionali (23)
 - ANSA - Ultima Ora
 - La Repubblica
 - Corriere della Sera
@@ -21,6 +21,8 @@ Rassegna stampa Telegram su GitHub Actions ogni **2 ore**: **6 notizie nazionali
 - Cybersecurity360
 - Tom's Hardware Italia
 - Il Post
+- CSIRT Italia (Telegram)
+- The Hacker News (Telegram)
 - DDay.it
 - Corriere dello Sport - Lazio & Roma
 - La Gazzetta dello Sport - Lazio & Roma
