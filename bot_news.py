@@ -2,15 +2,20 @@ import os, json, time, random, hashlib, html, feedparser, requests
 
 TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN", "").strip()
 CHANNEL_ID = os.environ.get("CHANNEL_ID", "@miche_news").strip()
-SEEN_FILE, FEEDS_FILE = "seen_articles.json", "feeds.json"
+SEEN_FILE, FEEDS_FILE, HIST_FILE = "seen_articles.json", "feeds.json", "source_history.json"
 
-def load_seen():
-    return json.load(open(SEEN_FILE, encoding="utf-8")) if os.path.exists(SEEN_FILE) else []
+def load_json(path, default):
+    if os.path.exists(path):
+        try:
+            return json.load(open(path, encoding="utf-8"))
+        except Exception:
+            pass
+    return default
 
-def save_seen(lst):
-    json.dump(lst[-2000:], open(SEEN_FILE, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
+def save_json(path, data):
+    json.dump(data, open(path, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
 
-def article_hash(title, link):
+def article_hash(title):
     norm = "".join(c for c in title.lower() if c.isalnum())
     return hashlib.sha256(norm.encode("utf-8")).hexdigest()[:16]
 
@@ -30,22 +35,30 @@ def clean_text(txt):
 def parse_feed(url):
     h = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"}
     try:
-        r = requests.get(url, headers=h, timeout=10)
+        r = requests.get(url, headers=h, timeout=12)
         if r.status_code == 200:
             try:
                 raw_txt = r.content.decode("utf-8")
             except UnicodeDecodeError:
                 raw_txt = r.content.decode("windows-1252", errors="replace")
             return feedparser.parse(raw_txt).entries
-    except Exception:
-        pass
+        else:
+            print(f"  [WARN] HTTP {r.status_code} su {url[:45]}...")
+    except Exception as ex:
+        print(f"  [ERR] {type(ex).__name__} su {url[:45]}...")
     return []
 
-def fetch_new_articles(seen_set):
-    feeds = json.load(open(FEEDS_FILE, encoding="utf-8"))
+def sort_by_least_recent(pubs, hist):
+    random.shuffle(pubs)
+    return sorted(pubs, key=lambda p: hist.get(p, 0))
+
+def fetch_new_articles(seen_set, hist):
+    feeds = load_json(FEEDS_FILE, [])
     nat_pub, laz_pub = {}, {}
     for f in feeds:
         name, url = f["name"], f["url"]
+        if "news.google" in url:
+            time.sleep(1.5)
         is_laz = name.startswith("Lazio - ")
         pub = publisher_key(name)
         target = laz_pub if is_laz else nat_pub
@@ -56,42 +69,46 @@ def fetch_new_articles(seen_set):
             t = clean_text(raw_t)
             lk = e.get("link", "").strip()
             if t and lk:
-                aid = article_hash(t, lk)
+                aid = article_hash(t)
                 if aid not in seen_set:
                     seen_set.add(aid)
-                    target.setdefault(pub, []).append({"id": aid, "source": name, "title": t, "link": lk})
-    np, lp = list(nat_pub.keys()), list(laz_pub.keys())
-    random.shuffle(np)
-    random.shuffle(lp)
-    sel = [random.choice(nat_pub[p]) for p in np[:6]] + [random.choice(laz_pub[p]) for p in lp[:4]]
+                    target.setdefault(pub, []).append({"id": aid, "pub": pub, "source": name, "title": t, "link": lk})
+    np = sort_by_least_recent(list(nat_pub.keys()), hist)
+    lp = sort_by_least_recent(list(laz_pub.keys()), hist)
+    sel = [nat_pub[p][0] for p in np[:6]] + [laz_pub[p][0] for p in lp[:4]]
     random.shuffle(sel)
     print(f"[INFO] Selezionati: {min(6, len(np))} nazionali + {min(4, len(lp))} Lazio")
     return sel
 
 def format_post(art):
-    src = html.escape(art["source"])
-    title = html.escape(art["title"])
+    src, title = html.escape(art["source"]), html.escape(art["title"])
     return f"📰 <b>{src}</b>\n<b>{title}</b>\n\n🔗 <a href=\"{art['link']}\">Leggi su {src}</a>"
 
 def send_telegram_message(html_text):
     base_tg = "https:" + "//" + "api.telegram.org/bot"
-    url = f"{base_tg}{TELEGRAM_TOKEN}/sendMessage"
     try:
-        r = requests.post(url, json={"chat_id": CHANNEL_ID, "text": html_text, "parse_mode": "HTML", "disable_web_page_preview": True}, timeout=10)
+        r = requests.post(f"{base_tg}{TELEGRAM_TOKEN}/sendMessage", json={"chat_id": CHANNEL_ID, "text": html_text, "parse_mode": "HTML", "disable_web_page_preview": True}, timeout=10)
         return r.status_code == 200
     except Exception:
         return False
 
 def main():
+    seen, hist = load_json(SEEN_FILE, []), load_json(HIST_FILE, {})
+    articles = fetch_new_articles(set(seen), hist)
     if not TELEGRAM_TOKEN:
+        print("[DRY RUN] Ecco i 10 articoli selezionati:")
+        for a in articles:
+            print(f" - [{a['source']}] {a['title']}")
         return
-    seen = load_seen()
-    for art in fetch_new_articles(set(seen)):
+    now_ts = int(time.time())
+    for art in articles:
         if send_telegram_message(format_post(art)):
             seen.append(art["id"])
+            hist[art["pub"]] = now_ts
             print(f"[OK] Pubblicato {art['source']}: {art['title'][:45]}...")
             time.sleep(1.5)
-    save_seen(seen)
+    save_json(SEEN_FILE, seen[-2000:])
+    save_json(HIST_FILE, hist)
 
 if __name__ == "__main__":
     main()
