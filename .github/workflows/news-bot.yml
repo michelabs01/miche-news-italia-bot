@@ -34,6 +34,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@https://github.com"
-          git add seen_articles.json
+          git add seen_articles.json source_history.json
           git diff --staged --quiet || git commit -m "chore: aggiornati articoli pubblicati"
           git push
