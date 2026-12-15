@@ -22,6 +22,7 @@ def article_hash(title):
 def publisher_key(name):
     return name.strip().lower() if name.startswith("Lazio - ") else name.split(" - ")[0].strip().lower()
 
+import re
 def clean_text(txt):
     txt = html.unescape(txt or "").strip()
     try:
@@ -30,6 +31,7 @@ def clean_text(txt):
             txt = fixed
     except Exception:
         pass
+    txt = re.sub(r"\b([ldcnsmLDCNSM]|un|all|dell|nell|sull)\?([aeiouàèéìòùAEIOUÀÈÉÌÒÙ])", r"\1’\2", txt)
     return " ".join(txt.split())
 
 def parse_feed(url):

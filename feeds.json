@@ -68,6 +68,14 @@
     "url": "https://www.tomshw.it/feed/"
   },
   {
+    "name": "Il Post",
+    "url": "https://www.ilpost.it/feed/"
+  },
+  {
+    "name": "DDay.it",
+    "url": "https://www.dday.it/rss"
+  },
+  {
     "name": "Corriere dello Sport - Lazio & Roma",
     "url": "https://news.google.com/rss/search?q=%22Corriere%20dello%20Sport%22%20(Lazio%20OR%20Roma)&hl=it&gl=IT&ceid=IT:it"
   },
